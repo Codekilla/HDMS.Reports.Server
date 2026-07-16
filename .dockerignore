@@ -1,0 +1,6 @@
+**\bin
+**\obj
+.git
+.vs
+installer\*.msi
+!installer\CRRuntime_64bit.msi

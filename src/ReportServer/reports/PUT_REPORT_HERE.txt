@@ -1,0 +1,4 @@
+Place your Crystal report in this directory as SampleReport.rpt.
+
+The initial catalog entry expects one integer Crystal parameter named RecordId.
+Change reports.sample in appsettings.json if your file or parameter has a different name.

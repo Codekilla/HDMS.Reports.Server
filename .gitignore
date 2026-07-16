@@ -1,0 +1,7 @@
+.vs/
+**/bin/
+**/obj/
+installer/*.msi
+src/ReportServer/reports/*.rpt
+src/ReportServer/reports/*.cs
+*.pdf
