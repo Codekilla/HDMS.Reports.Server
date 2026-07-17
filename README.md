@@ -57,6 +57,26 @@ docker run --rm -p 8080:8080 `
 
 Windows integrated authentication from an isolated container is not automatically the desktop user's identity. SQL authentication is the simplest local container test. For Azure, point `REPORTSERVER_SQL_SERVER` at a network-reachable SQL Server and put credentials in App Service settings or Key Vault references.
 
+### Automated local container test
+
+After Docker Desktop is installed and switched to Windows containers, run the one-time SQL setup from an elevated PowerShell:
+
+```powershell
+cd C:\Users\SeanB\source\repos\ReportServer
+.\scripts\Enable-LocalContainerSql.ps1
+```
+
+This enables TCP on port 14333, restarts only `SEANSANDBOXSQL`, opens a private-profile firewall rule, and creates a randomly-passworded `reportserver_local` login with only `db_datareader` membership in `HHSQLDB`. Its local environment file is ignored by Git.
+
+Then run the build and end-to-end PDF test from a normal PowerShell:
+
+```powershell
+.\scripts\Test-WindowsContainer.ps1 -ParameterValue 123
+```
+
+The test script publishes the .NET Framework application on the host before building the image. NuGet access is therefore not required from inside the Windows container.
+For local SQL access, it uses the host side of Docker's internal NAT because `host.docker.internal` is not consistently registered by the Windows Docker daemon. The firewall rule is restricted to that NAT interface and subnet, so SQL is not opened on the public Wi-Fi interface.
+
 ## API safety
 
 Clients select a configured report ID and provide only its parameter value. The API does not accept uploaded `.rpt` files, SQL text, filesystem paths, or connection strings. Rendering is limited to two concurrent jobs per process and waits up to 30 seconds for a slot.

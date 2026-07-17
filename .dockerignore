@@ -4,3 +4,4 @@
 .vs
 installer\*.msi
 !installer\CRRuntime_64bit.msi
+!installer\msoledbsql18.msi

@@ -2,6 +2,10 @@
 **/bin/
 **/obj/
 installer/*.msi
+installer/*.exe
 src/ReportServer/reports/*.rpt
 src/ReportServer/reports/*.cs
 *.pdf
+*.log
+.env.container.local
+artifacts/
